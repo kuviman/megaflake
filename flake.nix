@@ -6,6 +6,10 @@
     devshell.url = "github:numtide/devshell";
     tcc-overlay.url = "github:vesdev/tcc-overlay";
     tcc-overlay.inputs.nixpkgs.follows = "nixpkgs";
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs:

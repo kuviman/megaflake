@@ -7,7 +7,10 @@ localFlake:
     {
       _module.args.pkgs = import inputs.nixpkgs {
         inherit system;
-        overlays = [ inputs.tcc-overlay.overlays.default ];
+        overlays = [
+          inputs.tcc-overlay.overlays.default
+          inputs.rust-overlay.overlays.default
+        ];
         config = { };
       };
       imports = [

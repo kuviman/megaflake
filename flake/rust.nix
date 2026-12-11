@@ -10,7 +10,10 @@
   config = lib.mkIf config.mega.rust.enable {
     devshells.default = {
       packages = with pkgs; [
-        cargo
+        (rust-bin.stable.latest.default.override {
+          extensions = [ "rust-src" ];
+          targets = [ "wasm32-wasip1" "wasm32-wasip2" "wasm32-wasip3" ];
+        })
       ];
     };
   };
